@@ -103,6 +103,8 @@ export class ServicioTareas {
     }
     if (nuevosDatos.fechaVencimiento !== undefined) tarea.fechaVencimiento = nuevosDatos.fechaVencimiento ?? null;
 
+    // Registra la edición automáticamente
+    tarea.registrarEdición();
     this._guardarEnArchivo();
     return true;
   }

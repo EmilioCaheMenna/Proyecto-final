@@ -26,6 +26,7 @@ export interface TareaData {
   dificultad: number;
   fechaVencimiento?: string | null;
   fechaCreacion: string;
+  últimaEdición: string;
   activo: boolean;
 }
 
@@ -43,7 +44,24 @@ export class Tarea implements TareaData {
   dificultad: number;
   fechaVencimiento?: string | null;
   fechaCreacion: string;
+  últimaEdición: string;
   activo: boolean;
+
+  private formatearFecha(fecha: string): string {
+    if (!fecha || fecha === 'N/A') return 'N/A';
+    const partes = fecha.split('-');
+    if (partes.length !== 3) return fecha;
+    const [year, month, day] = partes;
+    return `${day}-${month}-${year}`;
+  }
+
+  private deFormatoUsuario(fechaUsuario: string): string {
+    if (!fechaUsuario || fechaUsuario.trim() === '') return '';
+    const partes = fechaUsuario.split('-');
+    if (partes.length !== 3) return fechaUsuario;
+    const [day, month, year] = partes;
+    return `${year}-${month}-${day}`;
+  }
 
   /**
    * Constructor de Tarea
@@ -54,6 +72,7 @@ export class Tarea implements TareaData {
    * @param fechaVencimiento Fecha de vencimiento opcional (YYYY-MM-DD)
    * @param id ID único (generado automáticamente si no se proporciona)
    * @param fechaCreacion Fecha de creación (generada automáticamente si no se proporciona)
+   * @param últimaEdición Fecha de última edición (por defecto igual a fechaCreacion)
    * @param activo Marca de estado activo/eliminado lógicamente
    */
   constructor(
@@ -64,6 +83,7 @@ export class Tarea implements TareaData {
     fechaVencimiento?: string | null,
     id?: string,
     fechaCreacion?: string,
+    últimaEdición?: string,
     activo = true
   ) {
     this.id = id ?? uuidv4();
@@ -71,8 +91,10 @@ export class Tarea implements TareaData {
     this.descripcion = descripcion ?? 'Sin descripción';
     this.estado = (estado ?? 'P') as EstadoKey;
     this.dificultad = typeof dificultad === 'string' ? parseInt(dificultad, 10) : (dificultad ?? 1);
-    this.fechaVencimiento = fechaVencimiento ?? null;
+    const fechaConvertida = this.deFormatoUsuario(fechaVencimiento ?? '');
+    this.fechaVencimiento = fechaConvertida || null;
     this.fechaCreacion = fechaCreacion ?? new Date().toISOString().slice(0, 10);
+    this.últimaEdición = últimaEdición ?? this.fechaCreacion;
     this.activo = activo;
   }
 
@@ -91,8 +113,17 @@ export class Tarea implements TareaData {
       obj.fechaVencimiento ?? null,
       obj.id,
       obj.fechaCreacion,
+      obj.últimaEdición,
       obj.activo ?? true
     );
+  }
+
+  /**
+   * [ENCAPSULACIÓN] Actualiza la fecha de última edición
+   * Se llama automáticamente cuando se modifica la tarea
+   */
+  registrarEdición(): void {
+    this.últimaEdición = new Date().toISOString().slice(0, 10);
   }
 
   /**
@@ -111,6 +142,6 @@ export class Tarea implements TareaData {
    * @returns String con información completa formateada
    */
   obtenerDetalles(): string {
-    return `\n===== DETALLES =====\nID Completo: ${this.id}\nTítulo: ${this.titulo}\nDescripción: ${this.descripcion}\nEstado: ${ESTADOS[this.estado]}\nDificultad: ${'⭐'.repeat(this.dificultad)}\nVencimiento: ${this.fechaVencimiento || 'N/A'}\nCreación: ${this.fechaCreacion}\n====================`;
+    return `\n===== DETALLES =====\nID Completo: ${this.id}\nTítulo: ${this.titulo}\nDescripción: ${this.descripcion}\nEstado: ${ESTADOS[this.estado]}\nDificultad: ${'⭐'.repeat(this.dificultad)}\nVencimiento: ${this.fechaVencimiento ? this.formatearFecha(this.fechaVencimiento) : 'N/A'}\nCreación: ${this.formatearFecha(this.fechaCreacion)}\nÚltima Edición: ${this.formatearFecha(this.últimaEdición)}\n====================`;
   }
 }

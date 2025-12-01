@@ -63,9 +63,15 @@ console.log();
 
 // Test 8: Actualizar tarea
 console.log('✅ TEST 8: Actualizar tarea');
+const tareaAntes = servicio.obtenerTodas().find(t => t.id === tarea2.id);
+const fechaEdicionAntes = tareaAntes?.últimaEdición;
 servicio.actualizar(tarea2.id, { estado: 'T' });
+const tareaAhora = servicio.obtenerTodas().find(t => t.id === tarea2.id);
 console.log(`   Tarea "${tarea2.titulo}" actualizada a estado "T" (Terminada)`);
-console.log(`   Nueva vista: ${servicio.obtenerTodas().find(t => t.id === tarea2.id)?.toString()}`);
+console.log(`   Fecha de creación: ${tareaAhora?.fechaCreacion}`);
+console.log(`   Última edición antes: ${fechaEdicionAntes}`);
+console.log(`   Última edición ahora: ${tareaAhora?.últimaEdición}`);
+console.log(`   Nueva vista: ${tareaAhora?.toString()}`);
 console.log();
 
 // Test 9: Eliminar tarea (soft delete)

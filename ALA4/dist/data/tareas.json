@@ -7,6 +7,7 @@
     "dificultad": 3,
     "fechaVencimiento": "2025-12-15",
     "fechaCreacion": "2025-11-30",
+    "últimaEdición": "2025-11-30",
     "activo": true
   },
   {
@@ -17,6 +18,7 @@
     "dificultad": 2,
     "fechaVencimiento": "2025-12-10",
     "fechaCreacion": "2025-11-30",
+    "últimaEdición": "2025-11-30",
     "activo": false
   },
   {
@@ -27,6 +29,7 @@
     "dificultad": 2,
     "fechaVencimiento": "2025-11-29",
     "fechaCreacion": "2025-11-30",
+    "últimaEdición": "2025-11-30",
     "activo": true
   },
   {
@@ -37,6 +40,7 @@
     "dificultad": 1,
     "fechaVencimiento": null,
     "fechaCreacion": "2025-11-30",
+    "últimaEdición": "2025-11-30",
     "activo": false
   },
   {
@@ -47,6 +51,238 @@
     "dificultad": 2,
     "fechaVencimiento": "20-05-2028",
     "fechaCreacion": "2025-11-30",
+    "últimaEdición": "2025-11-30",
+    "activo": false
+  },
+  {
+    "id": "434980e7-6e6e-481d-aa63-d307b11ec178",
+    "titulo": "Estudiar TypeScript",
+    "descripcion": "Aprender tipos y interfaces",
+    "estado": "P",
+    "dificultad": 3,
+    "fechaVencimiento": "2025-12-15",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": false
+  },
+  {
+    "id": "af07d7e9-4ebb-429c-ac32-d91a77000cb5",
+    "titulo": "Hacer ejercicios",
+    "descripcion": "Práctica de paradigmas",
+    "estado": "T",
+    "dificultad": 2,
+    "fechaVencimiento": "2025-12-10",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
     "activo": true
+  },
+  {
+    "id": "1a2ae629-e268-48d3-9582-de1aef11f949",
+    "titulo": "Revisar código",
+    "descripcion": "Code review del proyecto",
+    "estado": "P",
+    "dificultad": 2,
+    "fechaVencimiento": "2025-11-29",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "2fd68d48-a9ca-4ce0-b635-7bda28128148",
+    "titulo": "Escribir tests",
+    "descripcion": "Cobertura > 80%",
+    "estado": "P",
+    "dificultad": 1,
+    "fechaVencimiento": null,
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": false
+  },
+  {
+    "id": "515c89b1-5091-4b28-99ec-c8ce3bd68039",
+    "titulo": "Estudiar TypeScript",
+    "descripcion": "Aprender tipos y interfaces",
+    "estado": "P",
+    "dificultad": 3,
+    "fechaVencimiento": "2025-12-15",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "c11c991a-9afc-4409-b255-60449789c118",
+    "titulo": "Hacer ejercicios",
+    "descripcion": "Práctica de paradigmas",
+    "estado": "T",
+    "dificultad": 2,
+    "fechaVencimiento": "2025-12-10",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "f8e8b197-ec4c-4c70-9c07-cc28d65ed513",
+    "titulo": "Revisar código",
+    "descripcion": "Code review del proyecto",
+    "estado": "P",
+    "dificultad": 2,
+    "fechaVencimiento": "2025-11-29",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "2dae78e7-df66-4a85-88a9-347da3c67466",
+    "titulo": "Escribir tests",
+    "descripcion": "Cobertura > 80%",
+    "estado": "P",
+    "dificultad": 1,
+    "fechaVencimiento": null,
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": false
+  },
+  {
+    "id": "b3a69c79-f33a-4b20-b480-f3816f3b9fe7",
+    "titulo": "pedro",
+    "descripcion": "lentes, enana, marron",
+    "estado": "T",
+    "dificultad": 3,
+    "fechaVencimiento": "20-1120208",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": false
+  },
+  {
+    "id": "48d27612-70c7-4faf-8b87-4a612a2b37c5",
+    "titulo": "Estudiar TypeScript",
+    "descripcion": "Aprender tipos y interfaces",
+    "estado": "P",
+    "dificultad": 3,
+    "fechaVencimiento": "2025-12-15",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "0e8b2c22-791a-4c12-b3c2-e41f098a42e9",
+    "titulo": "Hacer ejercicios",
+    "descripcion": "Práctica de paradigmas",
+    "estado": "T",
+    "dificultad": 2,
+    "fechaVencimiento": "2025-12-10",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "a9a370c9-94db-4023-beb8-5a5441907c07",
+    "titulo": "Revisar código",
+    "descripcion": "Code review del proyecto",
+    "estado": "P",
+    "dificultad": 2,
+    "fechaVencimiento": "2025-11-29",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "aafadcd1-c40a-4939-8842-3088d0d68bae",
+    "titulo": "Escribir tests",
+    "descripcion": "Cobertura > 80%",
+    "estado": "P",
+    "dificultad": 1,
+    "fechaVencimiento": null,
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": false
+  },
+  {
+    "id": "653bbbbd-ea84-4958-95c2-8fd074070813",
+    "titulo": "Estudiar TypeScript",
+    "descripcion": "Aprender tipos y interfaces",
+    "estado": "P",
+    "dificultad": 3,
+    "fechaVencimiento": "2025-12-15",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "d585dbf5-ef38-4558-b2f2-c00a2530299d",
+    "titulo": "Hacer ejercicios",
+    "descripcion": "Práctica de paradigmas",
+    "estado": "T",
+    "dificultad": 2,
+    "fechaVencimiento": "2025-12-10",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "86a405fe-06c2-478d-bbc5-19173b2f5e71",
+    "titulo": "Revisar código",
+    "descripcion": "Code review del proyecto",
+    "estado": "P",
+    "dificultad": 2,
+    "fechaVencimiento": "2025-11-29",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "9d00e543-09c1-45c0-a802-59043ab2edf0",
+    "titulo": "Escribir tests",
+    "descripcion": "Cobertura > 80%",
+    "estado": "P",
+    "dificultad": 1,
+    "fechaVencimiento": null,
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": false
+  },
+  {
+    "id": "7199c650-f19b-4673-b7c9-01652f51f6b1",
+    "titulo": "Estudiar TypeScript",
+    "descripcion": "Aprender tipos y interfaces",
+    "estado": "P",
+    "dificultad": 3,
+    "fechaVencimiento": "15-12-2025",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "14944f73-b183-4d4e-b099-7ee82eed0aa5",
+    "titulo": "Hacer ejercicios",
+    "descripcion": "Práctica de paradigmas",
+    "estado": "T",
+    "dificultad": 2,
+    "fechaVencimiento": "10-12-2025",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "76c16567-71e9-4833-a664-6801dfe13c75",
+    "titulo": "Revisar código",
+    "descripcion": "Code review del proyecto",
+    "estado": "P",
+    "dificultad": 2,
+    "fechaVencimiento": "29-11-2025",
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": true
+  },
+  {
+    "id": "9a12807b-71f3-42cc-909d-08fbac700313",
+    "titulo": "Escribir tests",
+    "descripcion": "Cobertura > 80%",
+    "estado": "P",
+    "dificultad": 1,
+    "fechaVencimiento": null,
+    "fechaCreacion": "2025-12-01",
+    "últimaEdición": "2025-12-01",
+    "activo": false
   }
 ]

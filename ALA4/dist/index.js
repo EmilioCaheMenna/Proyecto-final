@@ -19,15 +19,15 @@ const servicio = new ServicioTareas();
  * Separa la lógica de presentación
  */
 function mostrarMenu() {
-    console.log('\n=== GESTOR DE TAREAS MULTIPARADIGMA (TypeScript) ===');
-    console.log('[1] Ver todas las tareas');
-    console.log('[2] Buscar tarea (por título)');
-    console.log('[3] Agregar tarea');
-    console.log('[4] Editar tarea');
-    console.log('[5] Eliminar tarea');
-    console.log('[6] Estadísticas (Funcional)');
-    console.log('[7] Consultas Lógicas (Vencidas, Relacionadas...)');
-    console.log('[0] Salir');
+    console.log('\n=== 📋 GESTOR DE TAREAS ===');
+    console.log('[1] 📖 Ver todas las tareas');
+    console.log('[2] 🔍 Buscar tarea (por título)');
+    console.log('[3] ➕ Agregar tarea');
+    console.log('[4] ✏️ Editar tarea');
+    console.log('[5] 🗑️ Eliminar tarea');
+    console.log('[6] 📊 Estadísticas (Funcional)');
+    console.log('[7] 🧠 Consultas Lógicas (Vencidas, Relacionadas...)');
+    console.log('[0] 🚪 Salir');
 }
 /**
  * [VALIDACIÓN DE ENTRADAS] Procedimiento para pedir datos con validación
@@ -71,7 +71,7 @@ function main() {
                     tareas = ordenarPor('fechaVencimiento')(tareas);
                 if (criterio === '4')
                     tareas = ordenarPor('fechaCreacion')(tareas);
-                console.log('\n--- LISTA DE TAREAS ---');
+                console.log('\n--- 📋 LISTA DE TAREAS ---');
                 if (tareas.length === 0) {
                     console.log('(Vacía)');
                 }
@@ -81,37 +81,35 @@ function main() {
                 break;
             }
             case '2': {
-                // Búsqueda imperativa por título
-                const query = String(prompt('Buscar: ') || '').toLowerCase();
+                const query = String(prompt('🔍 Buscar: ') || '').toLowerCase();
                 const encontradas = servicio.obtenerTodas().filter(t => t.titulo.toLowerCase().includes(query));
                 if (encontradas.length === 0) {
-                    console.log('No se encontraron tareas.');
+                    console.log('❌ No se encontraron tareas.');
                 }
                 else {
+                    console.log('✅ Encontradas:');
                     encontradas.forEach(t => console.log(t.toString()));
                 }
                 break;
             }
             case '3': {
-                // Crear nueva tarea
-                console.log('\n--- NUEVA TAREA ---');
-                const tit = pedirDato('Título: ');
-                const desc = String(prompt('Descripción (Enter para omitir): ') || '');
-                const est = String(prompt('Estado (P=Pendiente, E=En curso, T=Terminada, C=Cancelada) [Defecto: P]: ') || 'P').toUpperCase();
-                const dif = String(prompt('Dificultad (1-3) [Defecto: 1]: ') || '1');
-                const ven = String(prompt('Vencimiento (YYYY-MM-DD, Enter para omitir): ') || '');
+                console.log('\n--- ➕ NUEVA TAREA ---');
+                const tit = pedirDato('📝 Título: ');
+                const desc = String(prompt('📄 Descripción (Enter para omitir): ') || '');
+                const est = String(prompt('🏷️ Estado (P=Pendiente, E=En curso, T=Terminada, C=Cancelada) [Defecto: P]: ') || 'P').toUpperCase();
+                const dif = String(prompt('⭐ Dificultad (1-3) [Defecto: 1]: ') || '1');
+                const ven = String(prompt('📅 Vencimiento (DD-MM-YYYY, Enter para omitir): ') || '');
                 servicio.agregar(tit, desc, est, dif, ven);
                 console.log('✅ Tarea guardada.');
                 break;
             }
             case '4': {
-                // Editar tarea existente
-                const idBus = String(prompt('Ingrese ID (o parte del ID): ') || '');
+                const idBus = String(prompt('🔍 Ingrese ID (o parte del ID): ') || '');
                 const tareaEd = servicio.obtenerTodas().find(t => t.id.includes(idBus));
                 if (tareaEd) {
                     console.log(tareaEd.obtenerDetalles());
-                    const nTit = String(prompt('Nuevo Título (Enter para mantener): ') || '');
-                    const nEst = String(prompt('Nuevo Estado (Enter para mantener): ') || '').toUpperCase();
+                    const nTit = String(prompt('✏️ Nuevo Título (Enter para mantener): ') || '');
+                    const nEst = String(prompt('✏️ Nuevo Estado (Enter para mantener): ') || '').toUpperCase();
                     servicio.actualizar(tareaEd.id, {
                         titulo: nTit || undefined,
                         estado: nEst || undefined
@@ -124,14 +122,16 @@ function main() {
                 break;
             }
             case '5': {
-                // Eliminar tarea (soft delete)
-                const idBorrar = String(prompt('ID a eliminar (o parte del ID): ') || '');
+                const idBorrar = String(prompt('🗑️ ID a eliminar (o parte del ID): ') || '');
                 const tareaBorrar = servicio.obtenerTodas().find(t => t.id.includes(idBorrar));
                 if (tareaBorrar) {
-                    const confirm = String(prompt(`¿Eliminar "${tareaBorrar.titulo}"? (S/N): `) || '').toUpperCase();
+                    const confirm = String(prompt(`⚠️ ¿Eliminar "${tareaBorrar.titulo}"? (S/N): `) || '').toUpperCase();
                     if (confirm === 'S') {
                         servicio.eliminar(tareaBorrar.id);
                         console.log('🗑️ Eliminada.');
+                    }
+                    else {
+                        console.log('❌ Cancelado.');
                     }
                 }
                 else {
@@ -140,43 +140,44 @@ function main() {
                 break;
             }
             case '6': {
-                // Estadísticas (Paradigma Funcional)
                 const stats = obtenerEstadisticas(servicio.obtenerTodas());
-                console.log('\n--- ESTADÍSTICAS ---');
+                console.log('\n--- 📊 ESTADÍSTICAS ---');
                 console.table(stats);
                 break;
             }
             case '7': {
-                // Consultas lógicas (Paradigma Lógico)
                 const todas = servicio.obtenerTodas();
-                console.log('\n[A] Tareas Vencidas | [B] Prioridad Alta | [C] Tareas Relacionadas');
+                console.log('\n🧠 CONSULTAS LÓGICAS:');
+                console.log('[A] ⏰ Tareas Vencidas | [B] 🔥 Prioridad Alta | [C] 🔗 Tareas Relacionadas');
                 const subOp = String(prompt('Opción: ') || '').toUpperCase();
                 if (subOp === 'A') {
                     const vencidas = consultar(todas, Reglas.esVencida);
                     if (vencidas.length === 0) {
-                        console.log('No hay tareas vencidas.');
+                        console.log('✅ No hay tareas vencidas.');
                     }
                     else {
+                        console.log('⏰ Tareas vencidas:');
                         console.table(vencidas);
                     }
                 }
                 else if (subOp === 'B') {
                     const altas = consultar(todas, Reglas.esPrioridadAlta);
                     if (altas.length === 0) {
-                        console.log('No hay tareas de prioridad alta.');
+                        console.log('ℹ️ No hay tareas de prioridad alta.');
                     }
                     else {
+                        console.log('🔥 Tareas de prioridad alta:');
                         console.table(altas);
                     }
                 }
                 else if (subOp === 'C') {
-                    const idRel = String(prompt('ID tarea base (o parte del ID): ') || '');
+                    const idRel = String(prompt('🔗 ID tarea base (o parte del ID): ') || '');
                     const base = todas.find(t => t.id.includes(idRel));
                     if (base) {
                         const rels = buscarRelacionadas(base, todas);
-                        console.log(`\nTareas similares a "${base.titulo}":`);
+                        console.log(`\n🔗 Tareas similares a "${base.titulo}":`);
                         if (rels.length === 0) {
-                            console.log('No hay tareas relacionadas.');
+                            console.log('ℹ️ No hay tareas relacionadas.');
                         }
                         else {
                             rels.forEach(r => console.log(`- ${r.toString()}`));
@@ -190,7 +191,7 @@ function main() {
             }
             case '0': {
                 continuar = false;
-                console.log('¡Adiós!');
+                console.log('\n👋 ¡Adiós!');
                 break;
             }
             default: {
